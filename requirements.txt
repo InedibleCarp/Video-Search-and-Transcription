@@ -6,3 +6,5 @@ torch
 ffmpeg-python
 openai
 python-dotenv
+sentence-transformers
+Pillow
