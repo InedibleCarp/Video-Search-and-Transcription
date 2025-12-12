@@ -39,7 +39,7 @@ Ensure you have **FFmpeg** installed on your system.
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/video-ai-engine.git
+git clone https://github.com/InedibleCarp/VideosProject.git
 cd video-ai-engine
 
 # Create a virtual environment
