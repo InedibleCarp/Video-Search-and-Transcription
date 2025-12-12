@@ -3,6 +3,7 @@ import os
 import uuid
 from fastapi import FastAPI, UploadFile, File, BackgroundTasks, HTTPException
 from services.audio import transcribe_file
+from services.llm import generate_summary
 
 app = FastAPI(title="Video AI Engine")
 
@@ -57,3 +58,32 @@ def get_status(video_id: str):
         return {"status": "completed", "transcript_preview": content[:200]}
     
     return {"status": "processing (or file not found)"}
+
+@app.post("/summarize/{video_id}")
+async def summarize_video(video_id: str):
+    """
+    1. Reads the local transcript file.
+    2. Sends it to OpenAI.
+    3. Returns the AI summary.
+    """
+    transcript_path = os.path.join(UPLOAD_DIR, f"{video_id}_transcript.txt")
+    
+    # 1. Check if transcript exists
+    if not os.path.exists(transcript_path):
+        raise HTTPException(status_code=404, detail="Transcript not found. Did you upload the video first?")
+    
+    # 2. Read the transcript
+    with open(transcript_path, "r", encoding="utf-8") as f:
+        transcript_text = f.read()
+        
+    # 3. Generate Summary
+    # Note: For very long videos, this might take 5-10 seconds, so we await it here.
+    # In a real app, you might want to background task this too, but it's fast enough for now.
+    summary = generate_summary(transcript_text)
+    
+    # 4. Save Summary to disk (Optional, but good for caching)
+    summary_path = os.path.join(UPLOAD_DIR, f"{video_id}_summary.md")
+    with open(summary_path, "w", encoding="utf-8") as f:
+        f.write(summary)
+        
+    return {"video_id": video_id, "summary": summary}

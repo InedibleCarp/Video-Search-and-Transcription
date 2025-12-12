@@ -4,3 +4,5 @@ python-multipart
 openai-whisper
 torch
 ffmpeg-python
+openai
+python-dotenv
