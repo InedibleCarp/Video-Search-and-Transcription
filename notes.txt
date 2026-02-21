@@ -7,6 +7,6 @@ Phase 4 > AI Search and Summary
 
 
 Phase 5 > short video snippet 
-   > video to podcase
+   > video to podcast
    > PDF / Transript to podcast 
    > 
